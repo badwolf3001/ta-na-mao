@@ -1,0 +1,14 @@
+{
+  "name": "Tá na Mão",
+  "short_name": "Tá na Mão",
+  "description": "Procedimentos de atendimento na mão: central cifrada, busca rápida e alterações guardadas no aparelho.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f7",
+  "theme_color": "#1f6f78",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

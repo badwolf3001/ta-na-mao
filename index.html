@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f6f78">
+<title>Tá na Mão</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--ink:#1d2733;--mute:#5d6b7a;--line:#d8dee4;--acc:#1f6f78;--acc-ink:#fff;--bad:#b3402f;--warn-bg:#fff3d6;--warn-ink:#6b5200}
+@media (prefers-color-scheme:dark){:root{--bg:#161b21;--card:#1f262e;--ink:#e6ebf0;--mute:#9aa8b6;--line:#333d48;--acc:#4fb3bf;--acc-ink:#0b1519;--bad:#e07a68;--warn-bg:#3a3115;--warn-ink:#f0d48a}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:14px 20px 10px}
+.hrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:860px;margin:0 auto}
+h1{font-size:1.15rem;margin:0 auto 0 0}
+#estadoBase{max-width:860px;margin:8px auto 0;font-size:.85rem;color:var(--mute)}
+#estadoBase b{color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:16px 20px 80px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.danger{color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=search],input[type=text],select,textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:8px 10px}
+input[type=file]{width:100%;padding:6px 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar input[type=search]{flex:1;min-width:200px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;padding:8px 12px;color:var(--mute)}
+.tabs button[aria-selected=true]{border-bottom-color:var(--acc);color:var(--ink);font-weight:600}
+.tabs small{color:var(--mute);margin-left:4px}
+.aviso{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+summary b{font-weight:600}
+.tag{font-size:.8rem;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:0 8px;white-space:nowrap}
+.tag.local{color:var(--acc);border-color:var(--acc);font-weight:600}
+.tag.conflito{color:var(--bad);border-color:var(--bad);font-weight:600}
+.tag.exemplo{color:var(--warn-ink);border-color:var(--warn-ink)}
+.trecho{padding:0 14px 12px;color:var(--mute);font-size:.92rem}
+.body{padding:0 14px 14px}
+.txt{margin:0 0 12px}
+.txt p{margin:0 0 8px;white-space:pre-wrap}
+.txt ul,.txt ol{margin:0 0 8px;padding-left:22px}
+.meta{font-size:.82rem;color:var(--mute)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+mark{background:#ffe08a;color:#222;border-radius:2px}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:min(640px,94vw);max-height:92vh;overflow:auto;padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+label{display:block;font-weight:600;margin:12px 0 4px}
+label.check{font-weight:400;display:flex;gap:8px;align-items:center}
+textarea{min-height:200px;resize:vertical}
+.hint{font-size:.85rem;color:var(--mute);margin:4px 0 0}
+.secao{border-top:1px solid var(--line);margin-top:16px;padding-top:6px}
+.secao h3{margin:8px 0 4px;font-size:1rem}
+.catbloco{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}
+.catlinha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.catlinha input{flex:1;min-width:140px;width:auto}
+.catlinha select{width:auto}
+#toast{position:fixed;inset:auto;left:50%;transform:translateX(-50%);bottom:18px;margin:0;border:0;width:max-content;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 14px;display:none;gap:12px;align-items:center;max-width:94vw;box-shadow:0 4px 18px rgba(0,0,0,.3);z-index:20}
+#toast button{background:transparent;color:inherit;border-color:currentColor}
+#confirmTexto{white-space:pre-line}
+footer{max-width:860px;margin:0 auto;padding:0 20px 30px;font-size:.85rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <h1>Tá na Mão</h1>
+    <button id="novo" class="primary">Novo procedimento</button>
+    <button id="abrirBase">Base e chave</button>
+    <button id="abrirAjuda">Ajuda</button>
+  </div>
+  <div id="estadoBase" aria-live="polite">Carregando…</div>
+</header>
+<main>
+  <div id="avisos"></div>
+  <div class="bar">
+    <input type="search" id="busca" placeholder="Pesquisar por assunto ou texto" aria-label="Pesquisar">
+    <div class="seg" role="group" aria-label="Visão">
+      <button id="vAtivo" aria-pressed="true">Ativos</button>
+      <button id="vLixo" aria-pressed="false">Lixeira</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Categorias"></div>
+  <div id="lista"></div>
+</main>
+<footer id="rodape"></footer>
+
+<dialog id="dlg">
+  <h2 id="dlgTitulo" style="margin:0 0 4px;font-size:1.1rem"></h2>
+  <p class="hint" id="rascunhoAviso" hidden>Rascunho guardado neste aparelho foi recuperado. <button type="button" id="descartarRascunho">Descartar rascunho</button></p>
+  <label for="fAssunto">Assunto</label>
+  <input type="text" id="fAssunto">
+  <label for="fCat">Categoria</label>
+  <select id="fCat"></select>
+  <div id="novaCatBox" hidden>
+    <label for="fNovaCat">Nome da nova categoria</label>
+    <input type="text" id="fNovaCat">
+  </div>
+  <label for="fTags">Tags (separadas por vírgula)</label>
+  <input type="text" id="fTags" placeholder="ex.: troca, balcão">
+  <label for="fPalavras">Também procurar por (sinônimos, códigos…)</label>
+  <input type="text" id="fPalavras" placeholder="ex.: 7379, devolucao">
+  <label for="fTexto">Explicação</label>
+  <textarea id="fTexto"></textarea>
+  <p class="hint">Formatação leve: <b>**negrito**</b>, linhas começando com “- ” viram lista, “1. ” vira passo numerado e endereços https:// viram link.</p>
+  <label class="check"><input type="checkbox" id="fFixado"> Fixar no topo</label>
+  <div class="acts" style="justify-content:flex-end">
+    <button id="fCancelar">Cancelar</button>
+    <button id="fSalvar" class="primary">Salvar procedimento</button>
+  </div>
+</dialog>
+
+<dialog id="dlgBase">
+  <h2 style="margin:0 0 4px;font-size:1.1rem">Base e chave</h2>
+  <p class="hint" id="baseResumo"></p>
+  <div class="secao">
+    <h3>Chave da equipe</h3>
+    <p class="hint" id="chaveResumo"></p>
+    <label for="arquivoChave">Importar arquivo-chave da equipe</label>
+    <input type="file" id="arquivoChave" accept=".json,.txt,application/json,text/plain">
+    <div class="acts">
+      <button id="removerChave">Remover a chave deste aparelho</button>
+    </div>
+  </div>
+  <div class="secao">
+    <h3>Exportar</h3>
+    <p class="hint">Alterações locais saem num arquivo datado para curadoria.
+    Com a chave presente, também dá para exportar a central cifrada da versão
+    seguinte, já com as alterações fundidas — é esse arquivo que vai para
+    publicação, com o ok do mantenedor.</p>
+    <div class="acts">
+      <button id="exportarAlteracoes">Exportar alterações locais</button>
+      <button id="exportarCentral">Exportar central cifrada (versão seguinte)</button>
+    </div>
+  </div>
+  <div class="secao">
+    <h3>Importar</h3>
+    <label for="arquivoBase">Base antiga (<code>procedimentos.js</code> ou JSON) ou exportação de alterações</label>
+    <input type="file" id="arquivoBase" accept=".js,.json,.txt,text/javascript,application/json,text/plain">
+    <p class="hint">A base antiga entra como camada local deste aparelho, sem
+    apagar a central guardada. Confira o resultado e exporte a central cifrada
+    quando estiver certo.</p>
+    <div id="restauracaoBox" hidden>
+      <p class="hint" id="restauracaoTexto"></p>
+      <div class="acts">
+        <button id="restaurarImportacao">Restaurar como estava antes da importação</button>
+        <button id="descartarRestauracao">Descartar ponto de restauração</button>
+      </div>
+    </div>
+  </div>
+  <div class="secao">
+    <h3>Categorias</h3>
+    <p class="hint">Escolha a categoria no card abaixo. <b>Renomear</b>
+    abre a caixa do novo nome; <b>Fundir e excluir</b> move os itens da
+    categoria escolhida para outra e ela deixa de existir.</p>
+    <div id="listaCats"></div>
+    <div class="catlinha">
+      <input type="text" id="novaCategoria" placeholder="Digite o nome da nova categoria" aria-label="Nome da nova categoria">
+      <button id="criarCategoria" disabled>Criar categoria</button>
+    </div>
+  </div>
+  <div class="acts" style="justify-content:flex-end">
+    <button id="fecharBase" class="primary">Fechar</button>
+  </div>
+</dialog>
+
+<dialog id="dlgAjuda">
+  <h2 style="margin:0 0 8px;font-size:1.1rem">Ajuda — Tá na Mão</h2>
+  <p>O <b>Tá na Mão</b> guarda os procedimentos de atendimento neste aparelho,
+  com busca rápida mesmo sem internet. A base central é cifrada: sem o
+  arquivo-chave da equipe ela não abre.</p>
+  <h3>Instalar</h3>
+  <p>No Chrome do Android, abra o menu (⋮) e toque em
+  <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>. No iPhone,
+  abra no Safari, toque em Compartilhar e em <b>Adicionar à Tela de Início</b>.</p>
+  <h3>Primeiro uso</h3>
+  <p>Em <b>Base e chave</b>, importe o arquivo-chave da equipe que o
+  mantenedor entregou. Ele fica guardado neste aparelho — não mande esse
+  arquivo para ninguém nem guarde em lugar público.</p>
+  <h3>Sem internet</h3>
+  <p>Depois da primeira abertura com a chave, a base decifrada e suas
+  alterações ficam no aparelho e o app abre offline. Com internet, ele
+  procura uma central mais nova sozinho.</p>
+  <h3>Alterações e exportação</h3>
+  <p>Editar aqui muda só este aparelho. Em <b>Base e chave → Exportar</b>,
+  as alterações saem num arquivo datado para o mantenedor curar; com a
+  chave presente, também dá para exportar a central cifrada da versão
+  seguinte. Compartilhar manda o arquivo como <code>.txt</code> (o Chrome
+  recusa compartilhar <code>.json</code>); o conteúdo é o mesmo.</p>
+  <div class="acts" style="justify-content:flex-end">
+    <button id="fecharAjuda" class="primary">Fechar</button>
+  </div>
+</dialog>
+
+<dialog id="dlgConfirm">
+  <h2 id="confirmTitulo" style="margin:0 0 8px;font-size:1.05rem"></h2>
+  <p id="confirmTexto"></p>
+  <div class="acts" style="justify-content:flex-end">
+    <button id="confirmNao">Cancelar</button>
+    <button id="confirmSim" class="primary">Confirmar</button>
+  </div>
+</dialog>
+
+<div id="toast" popover="manual" role="status" aria-live="polite"><span id="toastTexto"></span><button id="toastDesfazer">Desfazer</button></div>
+<script>
+'use strict';
+/* Tá na Mão — PWA de knowledge base de procedimentos.
+   Central só-leitura cifrada (procedimentos.enc, AES-256-GCM) + camada
+   local no aparelho. Mecânica da chave igual à da listinha do Caminho
+   Suave, com domínio próprio (chave separada por desenho):
+     K           = HMAC-SHA256(segredo, "procedimentos:chave-base:" + nome + ":" + versaoChave)
+     senhaRemota = base64(HMAC-SHA256(segredo, "procedimentos:senha-remota:" + nome + ":" + versaoChave))
+     senhaLocal  = base64(K XOR SHA-256("procedimentos:local:" + nome + "\n" + senhaRemota))
+   No aparelho, K é recomposta de nome + senhaLocal (arquivo-chave) +
+   senhaRemota (registro público). Sem gzip dentro da cifra: a base é
+   pequena e o JSON puro evita depender de CompressionStream.
+   O segredo de geração nunca fica no site nem neste código. */
+const APP_VERSAO = 'v1';
+const $ = id => document.getElementById(id);
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtData = iso => { const d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleString('pt-BR', {dateStyle:'short', timeStyle:'short'}); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const clone = o => JSON.parse(JSON.stringify(o));
+function b64ParaBytes(b64){
+  const bin = atob(String(b64 || ''));
+  const out = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function bytesParaB64(bytes){
+  let bin = '';
+  const CH = 0x8000;
+  for(let i = 0; i < bytes.length; i += CH)
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  return btoa(bin);
+}
+function carimboArquivo(d){
+  const p = n => (n < 10 ? '0' : '') + n;
+  return d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+}
+
+// ---------- validação / normalização ----------
+function listaTexto(v){
+  if(Array.isArray(v)) return v.map(x => String(x).trim()).filter(Boolean);
+  if(typeof v === 'string') return v.split(',').map(x => x.trim()).filter(Boolean);
+  return [];
+}
+// Relatório de importação: nada é ajustado em silêncio. Campo que o app
+// não conhece, status fora de ativo/obsoleto e data inválida são
+// nomeados na prévia para o mantenedor decidir antes de importar.
+function novoRelatorio(){
+  return {camposDesconhecidos:[], statusDesconhecidos:[], datasInvalidas:[]};
+}
+const CAMPOS_ITEM = ['id','assunto','texto','categoria','tags','palavras',
+  'fixado','exemplo','status','criado','alterado','_baseAlterado'];
+function normalizarItem(bruto, indice, relatorio){
+  if(!bruto || typeof bruto !== 'object') throw new Error('item ' + (indice+1) + ' não é um objeto');
+  const assunto = String(bruto.assunto || '').trim();
+  if(!assunto) throw new Error('item ' + (indice+1) + ' está sem assunto');
+  if(bruto.id == null || String(bruto.id) === '') throw new Error('item “' + assunto + '” está sem id');
+  if(relatorio) for(const campo of Object.keys(bruto))
+    if(!CAMPOS_ITEM.includes(campo))
+      relatorio.camposDesconhecidos.push({campo, assunto});
+  const agora = new Date().toISOString();
+  const dataOk = (v, campo) => {
+    if(v == null) return agora;
+    if(typeof v === 'string' && !isNaN(new Date(v))) return v;
+    if(relatorio) relatorio.datasInvalidas.push({assunto, campo, valor: String(v)});
+    return agora;
+  };
+  let status = 'ativo';
+  if(bruto.status === 'obsoleto') status = 'obsoleto';
+  else if(bruto.status != null && bruto.status !== 'ativo'){
+    // status desconhecido NÃO vira ativo: item que estava fora de uso
+    // não pode ressuscitar em silêncio; vai para a lixeira e é relatado
+    status = 'obsoleto';
+    if(relatorio) relatorio.statusDesconhecidos.push({assunto, status: String(bruto.status)});
+  }
+  return {
+    id: String(bruto.id),
+    assunto,
+    texto: String(bruto.texto || ''),
+    categoria: String(bruto.categoria || 'Geral').trim() || 'Geral',
+    tags: listaTexto(bruto.tags),
+    palavras: listaTexto(bruto.palavras),
+    fixado: !!bruto.fixado,
+    exemplo: !!bruto.exemplo,
+    status,
+    criado: dataOk(bruto.criado, 'criado'),
+    alterado: dataOk(bruto.alterado, 'alterado')
+  };
+}
+function normalizarBase(bruta, relatorio){
+  if(!bruta || !Array.isArray(bruta.itens))
+    throw new Error('base sem lista de itens (esperado um objeto com "categorias" e "itens")');
+  const itens = bruta.itens.map((it, i) => normalizarItem(it, i, relatorio));
+  const vistos = new Set(), duplicados = [];
+  for(const it of itens){
+    if(vistos.has(it.id)) duplicados.push(it.id);
+    vistos.add(it.id);
+  }
+  if(duplicados.length)
+    throw new Error('IDs duplicados na base: ' + [...new Set(duplicados)].join(', ') + '. Nada foi importado.');
+  let categorias = listaTexto(bruta.categorias);
+  for(const it of itens) if(!categorias.includes(it.categoria)) categorias.push(it.categoria);
+  if(!categorias.length) categorias = ['Geral'];
+  const base = {
+    versaoCentral: Number(bruta.versaoCentral) || 0,
+    geradoEm: bruta.geradoEm || null,
+    exemplo: !!bruta.exemplo,
+    categorias, itens
+  };
+  if(relatorio) base.relatorioImportacao = relatorio;
+  return base;
+}
+function recusarTextoQuebrado(texto){
+  const quebrados = (String(texto).match(/�/g) || []).length;
+  if(quebrados)
+    throw new Error('o arquivo tem ' + quebrados + ' caractere(s) “�” (acento quebrado), ' +
+      'provável arquivo em ANSI/Windows-1252 lido como UTF-8. Salve o arquivo como UTF-8 ' +
+      'e tente de novo. Nada foi importado.');
+}
+function parseBaseAntiga(texto){
+  recusarTextoQuebrado(texto);
+  const bruto = String(texto).replace(/^\uFEFF/, '').trim();
+  if(/^\/\//.test(bruto) || /^\/\*/.test(bruto))
+    throw new Error('o arquivo começa com comentário. O esperado é “window.BASE = {…};” ' +
+      'ou JSON puro, sem comentário antes. Remova o comentário do topo e tente de novo. Nada foi importado.');
+  if(/^(var|let|const)\s+BASE\b/.test(bruto))
+    throw new Error('o arquivo declara “var BASE” (ou let/const). O esperado é “window.BASE = {…};” ' +
+      'ou JSON puro. Troque a declaração e tente de novo. Nada foi importado.');
+  const limpo = bruto.replace(/^window\.BASE\s*=\s*/, '').replace(/;\s*$/, '');
+  let obj;
+  try{ obj = JSON.parse(limpo); }
+  catch(e){
+    const virgula = limpo.match(/,\s*[}\]]/);
+    if(virgula){
+      const trecho = limpo.slice(Math.max(0, virgula.index - 30), virgula.index + 10).replace(/\s+/g, ' ');
+      throw new Error('vírgula sobrando antes de “}” ou “]” (JSON não aceita vírgula final), ' +
+        'perto de: …' + trecho + '… Nada foi importado.');
+    }
+    throw new Error('arquivo não é o procedimentos.js esperado nem JSON válido (' + e.message + '). Nada foi importado.');
+  }
+  return normalizarBase(obj, novoRelatorio());
+}
+function validarArquivoChave(obj){
+  if(!obj || obj.formato !== 'arquivo-chave-equipe-procedimentos') return null;
+  if(!obj.nome || !obj.senhaLocal || !(obj.versaoChave >= 1)) return null;
+  try{ if(b64ParaBytes(obj.senhaLocal).length !== 32) return null; }catch(e){ return null; }
+  return {nome: String(obj.nome), senhaLocal: String(obj.senhaLocal), versaoChave: Math.floor(obj.versaoChave)};
+}
+function validarRegistro(obj){
+  if(!obj || obj.formato !== 'chave-equipe-procedimentos') return null;
+  if(!obj.nome || !(obj.versaoChave >= 1)) return null;
+  if(!obj.revogada && !obj.senhaRemota) return null;
+  return {nome: String(obj.nome), senhaRemota: obj.senhaRemota || null,
+    versaoChave: Math.floor(obj.versaoChave), revogada: !!obj.revogada,
+    atualizadoEm: obj.atualizadoEm || null};
+}
+
+// ---------- cifra ----------
+async function recomporK(chave, registro){
+  const local = b64ParaBytes(chave.senhaLocal);
+  const mascara = new Uint8Array(await crypto.subtle.digest('SHA-256',
+    new TextEncoder().encode('procedimentos:local:' + chave.nome + '\n' + registro.senhaRemota)));
+  const k = new Uint8Array(32);
+  for(let i = 0; i < 32; i++) k[i] = local[i] ^ mascara[i];
+  return k;
+}
+function conferirEnc(enc, chave, registro){
+  if(!enc || enc.formato !== 'procedimentos-enc' || enc.algoritmo !== 'AES-256-GCM')
+    throw new Error('arquivo cifrado em formato desconhecido');
+  if(enc.nome !== chave.nome || enc.versaoChave !== chave.versaoChave ||
+     enc.nome !== registro.nome || enc.versaoChave !== registro.versaoChave)
+    throw new Error('a base cifrada é de outra chave (nome ou versão não batem)');
+}
+async function decifrarCentral(enc, chave, registro){
+  conferirEnc(enc, chave, registro);
+  const k = await recomporK(chave, registro);
+  const key = await crypto.subtle.importKey('raw', k, {name:'AES-GCM'}, false, ['decrypt']);
+  const aad = new TextEncoder().encode('procedimentos|' + enc.nome + '|' + enc.versaoChave);
+  let claro;
+  try{
+    claro = await crypto.subtle.decrypt(
+      {name:'AES-GCM', iv: b64ParaBytes(enc.iv), additionalData: aad},
+      key, b64ParaBytes(enc.dados));
+  }catch(e){
+    throw new Error('a chave não abriu a base cifrada (arquivo-chave errado ou base adulterada)');
+  }
+  const base = normalizarBase(JSON.parse(new TextDecoder().decode(claro)));
+  base.versaoCentral = Number(enc.versaoCentral) || base.versaoCentral;
+  base.geradoEm = enc.geradoEm || base.geradoEm;
+  base.exemplo = !!enc.exemplo;
+  return base;
+}
+async function cifrarCentral(base, chave, registro){
+  if(registro.revogada) throw new Error('registro revogado: não dá para cifrar central nova com esta chave');
+  const k = await recomporK(chave, registro);
+  const key = await crypto.subtle.importKey('raw', k, {name:'AES-GCM'}, false, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const aad = new TextEncoder().encode('procedimentos|' + chave.nome + '|' + chave.versaoChave);
+  const dados = await crypto.subtle.encrypt(
+    {name:'AES-GCM', iv, additionalData: aad}, key,
+    new TextEncoder().encode(JSON.stringify(base)));
+  return {
+    formato: 'procedimentos-enc', versao: 1, algoritmo: 'AES-256-GCM',
+    nome: chave.nome, versaoChave: chave.versaoChave,
+    versaoCentral: base.versaoCentral, geradoEm: base.geradoEm,
+    exemplo: !!base.exemplo,
+    iv: bytesParaB64(iv), dados: bytesParaB64(new Uint8Array(dados))
+  };
+}
+
+// ---------- camada local / fusão ----------
+function localVazia(){ return {alteracoes:{}, removidos:[], categorias:null, baseadoEmVersao:0, exemplosOcultos:false}; }
+function conteudoIgual(a, b){
+  if(!a || !b) return false;
+  const campos = ['assunto','texto','categoria','fixado','exemplo','status'];
+  for(const c of campos) if(a[c] !== b[c]) return false;
+  return JSON.stringify(a.tags || []) === JSON.stringify(b.tags || []) &&
+         JSON.stringify(a.palavras || []) === JSON.stringify(b.palavras || []);
+}
+// Itens como o aparelho mostra: central + camada local por cima.
+// Local prevalece; conflito = central mudou desde a edição local.
+function itensEfetivos(central, local){
+  const mapa = new Map();
+  const centralPorId = new Map();
+  if(central) for(const it of central.itens){ centralPorId.set(it.id, it); mapa.set(it.id, {...it, _origem:'central'}); }
+  for(const id of (local.removidos || [])) mapa.delete(id);
+  for(const id of Object.keys(local.alteracoes || {})){
+    const alt = local.alteracoes[id];
+    const cen = centralPorId.get(id);
+    const conflito = !!(cen && alt._baseAlterado && cen.alterado !== alt._baseAlterado && !conteudoIgual(cen, alt));
+    mapa.set(id, {...alt, _origem: cen ? 'local' : 'novo', _conflito: conflito});
+  }
+  let itens = [...mapa.values()];
+  if(local.exemplosOcultos) itens = itens.filter(i => !i.exemplo);
+  return itens;
+}
+// Categoria que só existia por causa dos exemplos fictícios some junto
+// com eles: não vira aba vazia nem entra numa central exportada.
+// Categoria criada/renomeada neste aparelho (fora da lista da central
+// de exemplo) fica, mesmo vazia — foi escolha do mantenedor.
+function podarCategoriasExemplo(central, cats, itens){
+  if(!central || !central.exemplo) return cats;
+  return cats.filter(c => !central.categorias.includes(c) ||
+    itens.some(i => i.categoria === c));
+}
+function categoriasEfetivas(central, local, itens){
+  let cats = local.categorias || (central ? central.categorias.slice() : []);
+  for(const it of itens) if(!cats.includes(it.categoria)) cats.push(it.categoria);
+  if(!local.categorias) cats = podarCategoriasExemplo(central, cats, itens);
+  if(!cats.length) cats = ['Geral'];
+  return cats;
+}
+function contarPendentes(local){
+  // Conta toda alteração guardada neste aparelho, inclusive de exemplo:
+  // o selo "alterado neste aparelho" e o contador do topo precisam
+  // contar a mesma história. Exemplo continua fora da exportação.
+  return Object.keys(local.alteracoes || {}).length +
+    (local.removidos || []).length + (local.categorias ? 1 : 0);
+}
+function contarExemplosPendentes(local){
+  return Object.values(local.alteracoes || {}).filter(i => i.exemplo).length;
+}
+// Base que viraria a central seguinte: fundida, sem exemplos, sem removidos.
+function fundirParaCentral(central, local, agoraIso){
+  const itens = itensEfetivos(central, {...local, exemplosOcultos:false})
+    .filter(i => !i.exemplo)
+    .map(i => { const c = {...i}; delete c._origem; delete c._conflito; delete c._baseAlterado; return c; });
+  const cats = podarCategoriasExemplo(central,
+    categoriasEfetivas(central, local, itens), itens);
+  return {
+    versaoCentral: (central ? central.versaoCentral : 0) + 1,
+    geradoEm: agoraIso,
+    exemplo: false,
+    categorias: cats,
+    itens
+  };
+}
+function montarExportacaoAlteracoes(central, local, agora){
+  return {
+    formato: 'procedimentos-alteracoes', versao: 1,
+    exportadoEm: agora.toISOString(),
+    baseadoEmVersao: central ? central.versaoCentral : (local.baseadoEmVersao || 0),
+    alteracoes: Object.values(local.alteracoes || {}).filter(i => !i.exemplo)
+      .map(i => { const c = {...i}; delete c._origem; delete c._conflito; return c; }),
+    removidos: (local.removidos || []).slice(),
+    categorias: local.categorias
+  };
+}
+// Quando a central nova já traz o que estava local, absorve sem ruído.
+function absorverLocais(central, local){
+  if(!central) return local;
+  const cen = new Map(central.itens.map(i => [i.id, i]));
+  for(const id of Object.keys(local.alteracoes || {})){
+    const c = cen.get(id);
+    if(c && conteudoIgual(c, local.alteracoes[id])) delete local.alteracoes[id];
+  }
+  local.removidos = (local.removidos || []).filter(id => cen.has(id));
+  if(local.categorias && JSON.stringify(local.categorias) === JSON.stringify(central.categorias))
+    local.categorias = null;
+  local.baseadoEmVersao = central.versaoCentral;
+  return local;
+}
+
+// ---------- chave conferida / exportação repetida ----------
+// Chave só é trocada depois de abrir a central conhecida; "conferida"
+// guarda qual arquivo-chave já provou abrir uma central neste aparelho.
+// Exportar central com chave não conferida (havendo central conhecida)
+// é recusado: a autoverificação com a chave errada passaria, mas quem
+// tem a chave certa não abriria o arquivo.
+function chaveBateRegistro(chave, registro){
+  return !!(chave && registro && chave.nome === registro.nome &&
+    chave.versaoChave === registro.versaoChave);
+}
+function chaveConferidaBate(estadoLike){
+  const c = estadoLike && estadoLike.chave, v = estadoLike && estadoLike.chaveConferida;
+  return !!(c && v && c.nome === v.nome && c.versaoChave === v.versaoChave &&
+    c.senhaLocal === v.senhaLocal);
+}
+function precisaAvisarExportacaoRepetida(ultima, versaoNova, versaoCentralAtual){
+  return !!(ultima && ultima.versaoCentral === versaoNova &&
+    versaoNova > (versaoCentralAtual || 0));
+}
+
+// ---------- prévia de importação / ponto de restauração ----------
+function resumirItens(itens){
+  const porCategoria = new Map();
+  for(const it of itens)
+    porCategoria.set(it.categoria, (porCategoria.get(it.categoria) || 0) + 1);
+  return {
+    total: itens.length,
+    ativos: itens.filter(i => i.status === 'ativo').length,
+    lixeira: itens.filter(i => i.status === 'obsoleto').length,
+    categorias: [...porCategoria.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0], 'pt-BR'))
+      .map(([nome, n]) => nome + ' ' + n).join(', '),
+    amostra: itens.slice(0, 3).map(i => i.assunto)
+  };
+}
+function nomesCitados(nomes, limite){
+  const lista = nomes.slice(0, limite || 5).map(n => '“' + n + '”').join(', ');
+  return nomes.length > (limite || 5)
+    ? lista + ' e mais ' + (nomes.length - (limite || 5)) : lista;
+}
+function descreverRelatorio(relatorio){
+  if(!relatorio) return [];
+  const linhas = [];
+  if(relatorio.camposDesconhecidos.length){
+    const porCampo = new Map();
+    for(const c of relatorio.camposDesconhecidos)
+      porCampo.set(c.campo, (porCampo.get(c.campo) || 0) + 1);
+    linhas.push('Campos desconhecidos serão ignorados: ' +
+      [...porCampo.entries()].map(([campo, n]) => campo + ' (' + n + ' item(ns))').join(', ') + '.');
+  }
+  for(const s of relatorio.statusDesconhecidos.slice(0, 5))
+    linhas.push('Status desconhecido “' + s.status + '” em ' + nomesCitados([s.assunto]) +
+      ': tratado como lixeira, não como ativo.');
+  if(relatorio.statusDesconhecidos.length > 5)
+    linhas.push('E mais ' + (relatorio.statusDesconhecidos.length - 5) +
+      ' item(ns) com status desconhecido, também para a lixeira.');
+  for(const d of relatorio.datasInvalidas.slice(0, 5))
+    linhas.push('Data inválida em ' + nomesCitados([d.assunto]) + ' (' + d.campo +
+      ': “' + d.valor + '”): vale a data da importação.');
+  if(relatorio.datasInvalidas.length > 5)
+    linhas.push('E mais ' + (relatorio.datasInvalidas.length - 5) + ' data(s) inválida(s).');
+  return linhas;
+}
+function descreverLocaisAtuais(local){
+  const alteracoes = Object.values(local.alteracoes || {});
+  const reais = alteracoes.filter(i => !i.exemplo);
+  const exemplos = alteracoes.length - reais.length;
+  const partes = [];
+  if(reais.length)
+    partes.push(reais.length + ' alteração(ões) local(is): ' +
+      nomesCitados(reais.map(i => i.assunto)));
+  if(exemplos) partes.push(exemplos + ' alteração(ões) de exemplo');
+  if((local.removidos || []).length)
+    partes.push(local.removidos.length + ' remoção(ões) local(is)');
+  if(local.categorias) partes.push('categorias locais (' + local.categorias.join(', ') + ')');
+  return partes.length ? partes.join('; ') : 'nenhuma alteração local';
+}
+function montarPreviaBaseAntiga(base, localAtual, central){
+  const r = resumirItens(base.itens);
+  const linhas = [
+    'Entram ' + r.total + ' procedimento(s) como camada local: ' +
+      r.ativos + ' ativo(s), ' + r.lixeira + ' na lixeira.',
+    'Categorias: ' + (r.categorias || 'nenhuma') + '.'
+  ];
+  if(r.amostra.length)
+    linhas.push('Amostra de assuntos: ' + nomesCitados(r.amostra, 3) + '.');
+  linhas.push(...descreverRelatorio(base.relatorioImportacao));
+  linhas.push('Isso substitui o que está neste aparelho hoje: ' +
+    descreverLocaisAtuais(localAtual) + '.');
+  linhas.push('A central guardada' + (central ? ' (v' + central.versaoCentral + ')' : '') +
+    ' não é apagada.' +
+    (localAtual.exemplosOcultos ? ' Os exemplos removidos continuam removidos.' : ''));
+  linhas.push('Fica guardado um ponto de restauração em “Base e chave” ' +
+    'para voltar a como está agora, sem prazo de segundos.');
+  return linhas.join('\n');
+}
+function montarPreviaAlteracoes(obj, itens, localAtual, central, relatorio){
+  const reais = itens.filter(i => !i.exemplo);
+  const exemplos = itens.length - reais.length;
+  const r = resumirItens(reais);
+  const linhas = [
+    'Arquivo de alterações exportado em ' + fmtData(obj.exportadoEm) +
+      ', baseado na central v' + (Number(obj.baseadoEmVersao) || 0) +
+      '. Central atual neste aparelho: ' +
+      (central ? 'v' + central.versaoCentral : 'nenhuma') + '.'
+  ];
+  if(central && Number(obj.baseadoEmVersao) !== central.versaoCentral)
+    linhas.push('ATENÇÃO: a versão-base do arquivo não é a central atual; ' +
+      'alterações podem sobrescrever edição mais nova.');
+  linhas.push('Entram ' + r.total + ' alteração(ões): ' + r.ativos +
+    ' ativo(s), ' + r.lixeira + ' na lixeira.');
+  if(r.categorias) linhas.push('Categorias dos itens: ' + r.categorias + '.');
+  if(r.amostra.length)
+    linhas.push('Amostra de assuntos: ' + nomesCitados(r.amostra, 3) + '.');
+  if(exemplos) linhas.push(exemplos + ' item(ns) de exemplo no arquivo serão ignorados.');
+  const removidos = Array.isArray(obj.removidos) ? obj.removidos : [];
+  if(removidos.length) linhas.push('Remoções no arquivo: ' + removidos.length + ' item(ns).');
+  if(Array.isArray(obj.categorias) && obj.categorias.length)
+    linhas.push('As categorias do arquivo substituem as locais: ' +
+      listaTexto(obj.categorias).join(', ') + '.');
+  const sobrescritos = reais
+    .filter(i => (localAtual.alteracoes || {})[i.id])
+    .map(i => localAtual.alteracoes[i.id].assunto);
+  linhas.push(sobrescritos.length
+    ? 'Sobrescreve alterações locais atuais de: ' + nomesCitados(sobrescritos) + '.'
+    : 'Não sobrescreve nenhuma alteração local atual.');
+  linhas.push(...descreverRelatorio(relatorio));
+  linhas.push('Fica guardado um ponto de restauração em “Base e chave” ' +
+    'para voltar a como está agora, sem prazo de segundos.');
+  return linhas.join('\n');
+}
+function criarPontoRestauracao(local, origem, em){
+  return {em, origem, local: clone(local)};
+}
+
+// ---------- rascunhos por item ----------
+function chaveRascunho(editId){ return editId || '__novo'; }
+function migrarRascunhos(guardado){
+  if(!guardado || typeof guardado !== 'object') return {};
+  if(guardado.rascunhos && typeof guardado.rascunhos === 'object' &&
+     !Array.isArray(guardado.rascunhos)) return guardado.rascunhos;
+  // formato antigo: um rascunho só, com editId dentro
+  if(guardado.rascunho && guardado.rascunho.dados)
+    return {[chaveRascunho(guardado.rascunho.editId || null)]: guardado.rascunho};
+  return {};
+}
+
+// ---------- busca ----------
+function termosBusca(q){ return norm(q).split(/\s+/).filter(Boolean); }
+function pontuarItem(item, termos){
+  const assunto = norm(item.assunto), texto = norm(item.texto),
+        cat = norm(item.categoria),
+        tags = norm((item.tags || []).join(' ')),
+        palavras = norm((item.palavras || []).join(' '));
+  let pontos = 0;
+  for(const t of termos){
+    let achou = false;
+    if(assunto.includes(t)){ pontos += 10; achou = true; }
+    if(palavras.includes(t)){ pontos += 6; achou = true; }
+    if(tags.includes(t)){ pontos += 6; achou = true; }
+    if(cat.includes(t)){ pontos += 4; achou = true; }
+    if(texto.includes(t)){ pontos += 2; achou = true; }
+    if(!achou) return -1;
+  }
+  return pontos;
+}
+function destacar(texto, termos){
+  let saida = esc(texto);
+  if(!termos.length) return saida;
+  // destaca ignorando acentos: normaliza caractere a caractere (mesmo tamanho)
+  const plano = [...texto].map(ch => norm(ch) || ch).join('');
+  if(plano.length !== texto.length) return saida;
+  const marcas = [];
+  for(const t of termos){
+    let i = 0, p;
+    while((p = plano.indexOf(t, i)) !== -1){ marcas.push([p, p + t.length]); i = p + t.length; }
+  }
+  if(!marcas.length) return saida;
+  marcas.sort((a,b) => a[0]-b[0]);
+  saida = ''; let pos = 0;
+  for(const [a,b] of marcas){
+    if(a < pos) continue;
+    saida += esc(texto.slice(pos, a)) + '<mark>' + esc(texto.slice(a, b)) + '</mark>';
+    pos = b;
+  }
+  return saida + esc(texto.slice(pos));
+}
+function trecho(item, termos){
+  const texto = item.texto || '';
+  if(!texto) return '';
+  const plano = [...texto].map(ch => norm(ch) || ch).join('');
+  let p = -1;
+  for(const t of termos){ const i = plano.indexOf(t); if(i !== -1 && (p === -1 || i < p)) p = i; }
+  if(p === -1) return destacar(texto.slice(0, 140) + (texto.length > 140 ? '…' : ''), termos);
+  const ini = Math.max(0, p - 60), fim = Math.min(texto.length, p + 100);
+  return (ini > 0 ? '…' : '') + destacar(texto.slice(ini, fim), termos) + (fim < texto.length ? '…' : '');
+}
+// Formatação leve segura: escapa tudo primeiro, depois aplica marcas.
+function formatarTexto(texto, termos){
+  const linhas = String(texto || '').split(/\r?\n/);
+  let html = '', emLista = null;
+  const inline = s => {
+    let t = esc(s);
+    t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+      (m, rotulo, url) => '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + rotulo + '</a>');
+    t = t.replace(/(^|\s)(https?:\/\/[^\s<]+)/g,
+      (m, pre, url) => pre + '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + '</a>');
+    t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+    return t;
+  };
+  const fecharLista = () => { if(emLista){ html += '</' + emLista + '>'; emLista = null; } };
+  let paragrafo = [];
+  const fecharParagrafo = () => {
+    if(paragrafo.length){ html += '<p>' + paragrafo.map(inline).join('\n') + '</p>'; paragrafo = []; }
+  };
+  for(const linha of linhas){
+    const itemUl = linha.match(/^\s*-\s+(.*)$/);
+    const itemOl = linha.match(/^\s*\d+[.)]\s+(.*)$/);
+    if(itemUl || itemOl){
+      fecharParagrafo();
+      const tipo = itemUl ? 'ul' : 'ol';
+      if(emLista !== tipo){ fecharLista(); html += '<' + tipo + '>'; emLista = tipo; }
+      html += '<li>' + inline((itemUl || itemOl)[1]) + '</li>';
+    } else if(!linha.trim()){
+      fecharLista(); fecharParagrafo();
+    } else {
+      fecharLista(); paragrafo.push(linha);
+    }
+  }
+  fecharLista(); fecharParagrafo();
+  if(termos && termos.length){
+    // destaca só fora das tags geradas
+    html = html.split(/(<[^>]+>)/g).map(parte =>
+      parte.startsWith('<') ? parte : destacarDesescapando(parte, termos)).join('');
+  }
+  return html;
+}
+function destacarDesescapando(htmlEscapado, termos){
+  const texto = htmlEscapado.replace(/&lt;/g,'<').replace(/&gt;/g,'>')
+    .replace(/&quot;/g,'"').replace(/&amp;/g,'&');
+  return destacar(texto, termos);
+}
+
+// ---------- armazenamento no aparelho ----------
+const CHAVE_ESTADO = 'procedimentos-pwa-v1';
+let armazenamento = 'memória';
+const memoriaTemp = {};
+function idbAbrir(){
+  return new Promise((resolve, reject) => {
+    if(!('indexedDB' in window)) return reject(new Error('sem IndexedDB'));
+    const req = indexedDB.open('procedimentos-pwa', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('kv');
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbLer(){
+  const db = await idbAbrir();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction('kv').objectStore('kv').get(CHAVE_ESTADO);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbGravar(valor){
+  const db = await idbAbrir();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('kv', 'readwrite');
+    tx.objectStore('kv').put(valor, CHAVE_ESTADO);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+let erroArmazenamento = '';
+async function carregarEstado(){
+  // Leitura que funciona, mesmo vazia, prova que o armazenamento existe:
+  // primeira abertura sem nada guardado continua nesse meio, não cai
+  // para memória. Só erro de verdade tenta o próximo.
+  try{
+    const v = await idbLer();
+    armazenamento = 'IndexedDB';
+    return v || null;
+  }catch(e){ erroArmazenamento = 'IndexedDB: ' + (e && e.message ? e.message : e); }
+  try{
+    const bruto = localStorage.getItem(CHAVE_ESTADO);
+    armazenamento = 'localStorage';
+    return bruto ? JSON.parse(bruto) : null;
+  }catch(e){ erroArmazenamento += ' · localStorage: ' + (e && e.message ? e.message : e); }
+  armazenamento = 'memória';
+  return memoriaTemp[CHAVE_ESTADO] || null;
+}
+// Gravações em fila, uma depois da outra, clonando o estado na hora de
+// gravar: uma gravação atrasada nunca sobrescreve um estado mais novo
+// (era assim que um rascunho descartado podia ressuscitar).
+let filaGravacao = Promise.resolve();
+function gravarEstado(){
+  filaGravacao = filaGravacao.then(gravarEstadoAgora, gravarEstadoAgora);
+  return filaGravacao;
+}
+async function gravarEstadoAgora(){
+  const copia = clone(estado);
+  if(armazenamento === 'IndexedDB'){
+    try{ await idbGravar(copia); return; }
+    catch(e){ armazenamento = 'localStorage'; avisar('IndexedDB recusou gravar (' + e.message + '); usando localStorage.'); }
+  }
+  if(armazenamento === 'localStorage'){
+    try{ localStorage.setItem(CHAVE_ESTADO, JSON.stringify(copia)); return; }
+    catch(e){ armazenamento = 'memória'; avisar('O navegador recusou guardar no aparelho (' + e.message + '); alterações valem só nesta sessão. Exporte para não perder.'); }
+  }
+  memoriaTemp[CHAVE_ESTADO] = copia;
+  renderEstado();
+}
+
+// ---------- estado ----------
+let estado = {
+  chave: null,            // arquivo-chave importado {nome, senhaLocal, versaoChave}
+  chaveConferida: null,   // arquivo-chave que já abriu uma central conhecida
+  registro: null,         // última cópia do registro público
+  central: null,          // base central já decifrada e guardada
+  local: localVazia(),
+  rascunhos: {},          // um slot por item ('__novo' para item novo)
+  restauracaoImportacao: null, // ponto de restauração da última importação
+  ultimaCentralExportada: null // {versaoCentral, em} aguardando voltar publicada
+};
+let view = 'ativo', cat = '*', q = '', editId = null, catGerenciar = null;
+const abertos = new Set();
+let avisos = [];
+function avisar(msg){ if(msg && !avisos.includes(msg)) avisos.push(msg); renderAvisos(); }
+function limparAvisos(){ avisos = []; renderAvisos(); }
+function renderAvisos(){
+  $('avisos').innerHTML = avisos.map(a => '<div class="aviso">' + esc(a) + '</div>').join('');
+}
+let desfazerSnapshot = null, toastTimer = null;
+// O toast é um popover: assim ele fica na camada de cima, acima de
+// qualquer <dialog> aberto (senão a mensagem de recusa nascia escondida
+// atrás da janela de Base e chave).
+function esconderToast(){
+  const t = $('toast');
+  try{ if(t.matches(':popover-open')) t.hidePopover(); }catch(e){}
+  t.style.display = 'none';
+}
+function mostrarToast(msg, comDesfazer){
+  $('toastTexto').textContent = msg;
+  $('toastDesfazer').style.display = comDesfazer ? '' : 'none';
+  const t = $('toast');
+  t.style.display = 'flex';
+  try{ if(!t.matches(':popover-open')) t.showPopover(); }catch(e){}
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { esconderToast(); desfazerSnapshot = null; }, 9000);
+}
+function comDesfazer(msg, snapshotLocal){
+  desfazerSnapshot = snapshotLocal;
+  mostrarToast(msg, true);
+}
+
+// ---------- central: buscar / decifrar ----------
+async function buscarJson(url){
+  const r = await fetch(url, {cache:'no-cache'});
+  if(!r.ok) throw new Error(url + ' respondeu ' + r.status);
+  return r.json();
+}
+// Central ausente não é erro do aparelho: antes da primeira publicação
+// o procedimentos.enc simplesmente não existe no site (404). A mensagem
+// diz isso e aponta o fluxo que faz a primeira central nascer, sem
+// bloquear chave, importação da base antiga nem edição local.
+function mensagemCentralAusente(e){
+  const detalhe = e && e.message ? e.message : String(e || '');
+  if(/\b404\b/.test(detalhe))
+    return 'A primeira central cifrada ainda não foi publicada (procedimentos.enc não existe no site). ' +
+      'Nada está quebrado: com a chave importada, importe a base antiga em “Base e chave” e exporte a central cifrada — é assim que a primeira central nasce.';
+  return 'Não consegui baixar a base central cifrada (' + detalhe + '). ' +
+    'A cópia guardada neste aparelho, se houver, continua valendo; chave, importação e edição local seguem funcionando.';
+}
+async function atualizarCentral(forcar){
+  let enc = null;
+  try{
+    const registroNovo = validarRegistro(await buscarJson('chave-equipe.json'));
+    if(registroNovo) estado.registro = registroNovo;
+    else avisar('O registro público da chave (chave-equipe.json) veio em formato inesperado; mantendo o que já estava guardado.');
+  }catch(e){
+    // offline: vale a cópia guardada, sem drama
+    if(!estado.registro) avisar('Não consegui buscar o registro da chave agora (' + e.message + '). Sem internet na primeira abertura, tente de novo conectado.');
+  }
+  const registro = estado.registro;
+
+  if(registro && registro.revogada){
+    avisar('A chave da equipe foi revogada no registro público: a base central nova não será baixada nem decifrada. A cópia já guardada neste aparelho continua disponível.');
+    await gravarEstado(); renderTudo(); return;
+  }
+  if(!estado.chave){
+    if(!estado.central)
+      avisar('Sem arquivo-chave neste aparelho: a base central cifrada não abre. Importe o arquivo-chave em “Base e chave” — ou importe a base antiga manualmente. Se a primeira central ainda não foi publicada, é esse o caminho para ela nascer: chave, base antiga, exportar a central cifrada.');
+    await gravarEstado(); renderTudo(); return;
+  }
+  if(!registro){
+    avisar('Sem registro público da chave: não dá para recompor a chave e abrir a central. A cópia guardada continua valendo.');
+    await gravarEstado(); renderTudo(); return;
+  }
+  try{ enc = await buscarJson('procedimentos.enc'); }
+  catch(e){
+    if(!estado.central) avisar(mensagemCentralAusente(e));
+    await gravarEstado(); renderTudo(); return;
+  }
+  const versaoEnc = Number(enc && enc.versaoCentral) || 0;
+  if(!forcar && estado.central && versaoEnc && versaoEnc <= estado.central.versaoCentral &&
+     !estado.central.exemplo === !enc.exemplo){
+    // já temos esta central (ou uma mais nova) decifrada; se a chave
+    // guardada ainda não foi conferida (estado de versão anterior do
+    // app), confere agora contra o arquivo cifrado conhecido
+    if(!chaveConferidaBate(estado)){
+      try{
+        await decifrarCentral(enc, estado.chave, registro);
+        estado.chaveConferida = clone(estado.chave);
+      }catch(e){
+        avisar('A chave guardada neste aparelho não abre a central conhecida: ' +
+          e.message + '. A cópia guardada continua disponível; importe o arquivo-chave certo em “Base e chave”.');
+      }
+    }
+    if(estado.ultimaCentralExportada &&
+       estado.central.versaoCentral >= estado.ultimaCentralExportada.versaoCentral)
+      estado.ultimaCentralExportada = null;
+    absorverLocais(estado.central, estado.local);
+    await gravarEstado(); renderTudo(); return;
+  }
+  try{
+    const base = await decifrarCentral(enc, estado.chave, registro);
+    estado.central = base;
+    estado.chaveConferida = clone(estado.chave);
+    if(estado.ultimaCentralExportada &&
+       base.versaoCentral >= estado.ultimaCentralExportada.versaoCentral)
+      estado.ultimaCentralExportada = null;
+    absorverLocais(estado.central, estado.local);
+    limparAvisos();
+  }catch(e){
+    avisar(e.message + '. A cópia já guardada neste aparelho não foi apagada.');
+  }
+  await gravarEstado(); renderTudo();
+}
+
+// ---------- renderização ----------
+function itensAtuais(){ return itensEfetivos(estado.central, estado.local); }
+function renderEstado(){
+  const central = estado.central;
+  const pendentes = contarPendentes(estado.local);
+  const exemplosPendentes = contarExemplosPendentes(estado.local);
+  const conflitos = itensAtuais().filter(i => i._conflito).length;
+  const chaveTxt = estado.registro && estado.registro.revogada ? 'revogada no registro'
+    : estado.chave ? 'presente (' + estado.chave.nome + ' v' + estado.chave.versaoChave +
+      (!chaveConferidaBate(estado) ? ', não conferida contra a central' : '') + ')'
+    : 'ausente';
+  $('estadoBase').innerHTML =
+    'Central: <b>' + (central ? 'v' + central.versaoCentral + (central.exemplo ? ' (exemplo)' : '') : 'nenhuma guardada') + '</b>' +
+    ' · Alterações locais: <b>' + pendentes + '</b>' +
+    (exemplosPendentes ? ' (' + exemplosPendentes + ' de exemplo, fora da exportação)' : '') +
+    (conflitos ? ' · <b>' + conflitos + ' conflito(s) para revisar</b>' : '') +
+    ' · Chave: <b>' + esc(chaveTxt) + '</b>' +
+    ' · Guardado em: ' + armazenamento;
+  $('rodape').textContent = 'Tá na Mão · ' + APP_VERSAO + ' · PWA' +
+    ' · Atalhos: / ou Ctrl+K busca · N novo · Esc limpa a busca';
+}
+function renderLista(){
+  $('vAtivo').setAttribute('aria-pressed', view === 'ativo');
+  $('vLixo').setAttribute('aria-pressed', view === 'obsoleto');
+  const termos = termosBusca(q);
+  const todos = itensAtuais();
+  const cats = categoriasEfetivas(estado.central, estado.local, todos);
+  if(cat !== '*' && !cats.includes(cat)) cat = '*';
+  const daVisao = todos.filter(i => i.status === view);
+  const pontuados = daVisao.map(i => ({item:i, pontos: termos.length ? pontuarItem(i, termos) : 0}))
+    .filter(x => x.pontos >= 0);
+  $('tabs').innerHTML = [['*','Todas', pontuados.length],
+      ...cats.map(c => [c, c, pontuados.filter(x => x.item.categoria === c).length])]
+    .map(([v, nome, n]) => '<button role="tab" data-cat="' + esc(v) + '" aria-selected="' + (v === cat) + '">' +
+      esc(nome) + '<small>' + n + '</small></button>').join('');
+  const lista = pontuados
+    .filter(x => cat === '*' || x.item.categoria === cat)
+    .sort((a,b) =>
+      (b.item.fixado - a.item.fixado) ||
+      (b.pontos - a.pontos) ||
+      a.item.assunto.localeCompare(b.item.assunto, 'pt-BR'));
+  if(!lista.length){
+    $('lista').innerHTML = '<div class="empty">' + (termos.length ? 'Nada encontrado para essa pesquisa.' :
+      view === 'ativo' ? 'Nenhum procedimento aqui. Use “Novo procedimento” para começar.' : 'A lixeira está vazia.') + '</div>';
+    return;
+  }
+  $('lista').innerHTML = lista.map(({item:i}) => {
+    const selos = ['<span class="tag">' + esc(i.categoria) + '</span>'];
+    if(i.fixado) selos.push('<span class="tag">fixado</span>');
+    if(i.exemplo) selos.push('<span class="tag exemplo">exemplo fictício</span>');
+    if(i._conflito) selos.push('<span class="tag conflito">conflito: revisar</span>');
+    else if(i._origem === 'local') selos.push('<span class="tag local">alterado neste aparelho</span>');
+    else if(i._origem === 'novo') selos.push('<span class="tag local">novo neste aparelho</span>');
+    for(const t of (i.tags || [])) selos.push('<span class="tag">#' + esc(t) + '</span>');
+    const aberto = abertos.has(i.id);
+    const trechoHtml = termos.length
+      ? '<div class="trecho"' + (aberto ? ' hidden' : '') + '>' + trecho(i, termos) + '</div>' : '';
+    const conflitoHtml = i._conflito
+      ? '<div class="aviso">A central mudou este procedimento depois da sua edição local. ' +
+        'O que está na tela é a sua versão. ' +
+        '<button data-a="usarCentral" data-id="' + esc(i.id) + '">Usar a da central</button> ' +
+        '<button data-a="manterLocal" data-id="' + esc(i.id) + '">Manter a minha</button></div>' : '';
+    return '<details data-id="' + esc(i.id) + '"' + (aberto ? ' open' : '') + '>' +
+      '<summary><b>' + destacar(i.assunto, termos) + '</b>' + selos.join('') + '</summary>' +
+      trechoHtml +
+      '<div class="body">' + conflitoHtml +
+      '<div class="txt">' + formatarTexto(i.texto, termos) + '</div>' +
+      '<div class="meta">Criado em ' + fmtData(i.criado) + ' · Alterado em ' + fmtData(i.alterado) + '</div>' +
+      '<div class="acts">' +
+        '<button data-a="copiar" data-id="' + esc(i.id) + '">Copiar</button>' +
+        '<button data-a="fixar" data-id="' + esc(i.id) + '">' + (i.fixado ? 'Desfixar' : 'Fixar') + '</button>' +
+        (i.status === 'ativo'
+          ? '<button data-a="edit" data-id="' + esc(i.id) + '">Editar</button>' +
+            '<button data-a="lixo" data-id="' + esc(i.id) + '" class="danger">Tornar obsoleto</button>'
+          : '<button data-a="rest" data-id="' + esc(i.id) + '">Restaurar</button>' +
+            '<button data-a="del" data-id="' + esc(i.id) + '" class="danger">Excluir de vez</button>') +
+      '</div></div></details>';
+  }).join('');
+}
+function renderBase(){
+  const central = estado.central;
+  $('baseResumo').textContent = central
+    ? 'Central guardada: v' + central.versaoCentral + (central.exemplo ? ' (exemplo fictício)' : '') +
+      ', ' + central.itens.length + ' procedimento(s), gerada em ' + fmtData(central.geradoEm) + '.'
+    : 'Nenhuma central decifrada guardada neste aparelho ainda.';
+  $('chaveResumo').textContent = estado.chave
+    ? 'Arquivo-chave guardado: ' + estado.chave.nome + ', versão ' + estado.chave.versaoChave + '.' +
+      (!chaveConferidaBate(estado)
+        ? (central
+          ? ' Ainda não conferida contra a central conhecida: exportar central fica bloqueado até ela abrir uma.'
+          : ' Ainda não conferida: não há central publicada para testar se ela abre. Confira nome e versão antes de exportar a primeira central com ela.')
+        : '') +
+      (estado.registro && estado.registro.revogada ? ' O registro público diz que esta chave foi REVOGADA.' : '')
+    : 'Sem arquivo-chave neste aparelho.';
+  const ponto = estado.restauracaoImportacao;
+  $('restauracaoBox').hidden = !ponto;
+  if(ponto)
+    $('restauracaoTexto').textContent = 'Ponto de restauração guardado em ' +
+      fmtData(ponto.em) + ' (antes da ' + ponto.origem + '): ' +
+      descreverLocaisAtuais(ponto.local) + '.';
+  $('removerChave').disabled = !estado.chave;
+  renderCats();
+}
+function renderCats(){
+  const todos = itensAtuais();
+  const cats = categoriasEfetivas(estado.central, estado.local, todos);
+  if(!cats.includes(catGerenciar)) catGerenciar = cats.includes(cat) ? cat : cats[0];
+  const c = catGerenciar;
+  if(!c){ $('listaCats').innerHTML = '<p class="hint">Nenhuma categoria ainda.</p>'; return; }
+  const outras = cats.filter(o => o !== c);
+  const opcoes = cats.map(o =>
+    '<option value="' + esc(o) + '"' + (o === c ? ' selected' : '') + '>' +
+    esc(o) + ' (' + todos.filter(i => i.categoria === o).length + ')</option>').join('');
+  $('listaCats').innerHTML =
+    '<div class="catbloco">' +
+      '<div class="catlinha"><span><b>Categoria</b></span>' +
+        '<select class="catEscolhida" aria-label="Categoria para gerenciar">' + opcoes + '</select>' +
+        '<button data-cat-a="renomearAbrir">Renomear…</button>' +
+      '</div>' +
+      '<div class="catlinha" id="renomearBox" hidden>' +
+        '<span>Novo nome para “' + esc(c) + '”</span>' +
+        '<input type="text" class="catNome" value="' + esc(c) +
+          '" aria-label="Novo nome para a categoria ' + esc(c) + '">' +
+        '<button data-cat-a="renomear">Renomear</button>' +
+        '<button data-cat-a="renomearCancelar">Cancelar</button>' +
+      '</div>' +
+      (outras.length
+        ? '<div class="catlinha"><span>Mover itens para</span>' +
+          '<select class="catDestino" aria-label="Mover itens de ' + esc(c) + ' para">' +
+          outras.map(o => '<option>' + esc(o) + '</option>').join('') + '</select>' +
+          '<button data-cat-a="fundir">Fundir e excluir “' + esc(c) + '”</button></div>'
+        : '') +
+    '</div>';
+}
+function renderTudo(){ renderEstado(); renderLista(); renderBase(); }
+
+// ---------- confirmação na própria página ----------
+let confirmResolve = null;
+function confirmar(titulo, texto){
+  $('confirmTitulo').textContent = titulo;
+  $('confirmTexto').textContent = texto;
+  $('dlgConfirm').showModal();
+  return new Promise(resolve => { confirmResolve = resolve; });
+}
+function fecharConfirm(valor){
+  $('dlgConfirm').close();
+  if(confirmResolve){ confirmResolve(valor); confirmResolve = null; }
+}
+
+// ---------- edição local ----------
+function salvarLocal(item){
+  const cen = estado.central && estado.central.itens.find(i => i.id === item.id);
+  const copia = {...item};
+  if(cen && !conteudoIgual(cen, copia)) copia._baseAlterado = cen.alterado;
+  else delete copia._baseAlterado;
+  if(cen && conteudoIgual(cen, copia)) delete estado.local.alteracoes[item.id];
+  else estado.local.alteracoes[item.id] = copia;
+  estado.local.removidos = (estado.local.removidos || []).filter(id => id !== item.id);
+}
+async function aplicarMudancaLocal(msg, snapshot){
+  await gravarEstado();
+  renderTudo();
+  if(snapshot) comDesfazer(msg, snapshot); else mostrarToast(msg, false);
+}
+function fillCats(sel){
+  const cats = categoriasEfetivas(estado.central, estado.local, itensAtuais());
+  $('fCat').innerHTML = cats.map(c => '<option>' + esc(c) + '</option>').join('') +
+    '<option value="__nova">+ Nova categoria…</option>';
+  $('fCat').value = sel && cats.includes(sel) ? sel : cats[0];
+  $('novaCatBox').hidden = true;
+}
+function lerFormulario(){
+  return {
+    assunto: $('fAssunto').value, categoria: $('fCat').value,
+    novaCategoria: $('fNovaCat').value, tags: $('fTags').value,
+    palavras: $('fPalavras').value, texto: $('fTexto').value,
+    fixado: $('fFixado').checked, exemplo: !!lerFormulario.exemploAtual
+  };
+}
+function preencherFormulario(d){
+  $('fAssunto').value = d.assunto || '';
+  fillCats(d.categoria === '__nova' ? null : d.categoria);
+  if(d.categoria === '__nova'){ $('fCat').value = '__nova'; $('novaCatBox').hidden = false; }
+  $('fNovaCat').value = d.novaCategoria || '';
+  $('fTags').value = d.tags || '';
+  $('fPalavras').value = d.palavras || '';
+  $('fTexto').value = d.texto || '';
+  $('fFixado').checked = !!d.fixado;
+  lerFormulario.exemploAtual = !!d.exemplo;
+}
+function abrirForm(id){
+  editId = id;
+  const item = id && itensAtuais().find(x => x.id === id);
+  $('dlgTitulo').textContent = item ? 'Editar procedimento' : 'Novo procedimento';
+  const rascunho = (estado.rascunhos || {})[chaveRascunho(id)];
+  const temRascunho = !!(rascunho && rascunho.dados);
+  $('rascunhoAviso').hidden = !temRascunho;
+  if(temRascunho) preencherFormulario(rascunho.dados);
+  else preencherFormulario(item ? {
+    assunto: item.assunto, categoria: item.categoria,
+    tags: (item.tags || []).join(', '), palavras: (item.palavras || []).join(', '),
+    texto: item.texto, fixado: item.fixado, exemplo: item.exemplo
+  } : {categoria: cat !== '*' ? cat : null});
+  $('dlg').showModal();
+  $('fAssunto').focus();
+}
+// Rascunho por item, gravado com debounce: digitar não grava a cada
+// tecla, e cancelar A para começar um item novo não apaga o rascunho
+// de A. Descartar/salvar cancela a gravação pendente, e a fila de
+// gravação impede uma escrita atrasada de ressuscitar o descartado.
+let rascunhoTimer = null, rascunhoPendente = null, rascunhoGeracao = 0;
+function guardarRascunho(){
+  rascunhoPendente = {slot: chaveRascunho(editId), dados: lerFormulario()};
+  const geracao = ++rascunhoGeracao;
+  clearTimeout(rascunhoTimer);
+  rascunhoTimer = setTimeout(() => {
+    if(geracao === rascunhoGeracao) aplicarRascunhoPendente();
+  }, 400);
+}
+async function aplicarRascunhoPendente(){
+  if(!rascunhoPendente) return;
+  const pendente = rascunhoPendente;
+  rascunhoPendente = null;
+  estado.rascunhos[pendente.slot] = {
+    editId: pendente.slot === '__novo' ? null : pendente.slot,
+    dados: pendente.dados, em: new Date().toISOString()
+  };
+  await gravarEstado();
+}
+function cancelarGravacaoRascunho(){
+  rascunhoGeracao++;
+  clearTimeout(rascunhoTimer);
+  rascunhoTimer = null;
+  rascunhoPendente = null;
+}
+
+// ---------- exportar (compartilhar com download de reserva) ----------
+// Nome e conteúdo são montados uma vez e usados nos dois caminhos.
+async function entregarArquivo(nome, conteudo, tipo){
+  // O Chrome no Android recusa compartilhar .json/.enc (canShare diz que
+  // pode e o share nega), mas o mesmo conteúdo como .txt abre a tela de
+  // compartilhar. Conteúdo montado uma vez; só o nome muda no caminho
+  // do compartilhar, e a importação aceita .txt. Download mantém o nome.
+  const nomeCompartilhar = nome.endsWith('.txt') ? nome : nome + '.txt';
+  const arquivo = new File([conteudo], nomeCompartilhar, {type: 'text/plain'});
+  if(navigator.canShare && navigator.canShare({files:[arquivo]})){
+    try{ await navigator.share({files:[arquivo], title: nome}); return 'compartilhado'; }
+    catch(e){ if(e.name === 'AbortError') return 'cancelado'; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([conteudo], {type: tipo}));
+  a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  return 'baixado';
+}
+async function exportarAlteracoes(){
+  const agora = new Date();
+  const pacote = montarExportacaoAlteracoes(estado.central, estado.local, agora);
+  const nome = 'procedimentos-alteracoes-' + carimboArquivo(agora) + '.json';
+  const conteudo = JSON.stringify(pacote, null, 2) + '\n';
+  const como = await entregarArquivo(nome, conteudo, 'application/json');
+  if(como !== 'cancelado')
+    mostrarToast('Alterações ' + como + 'as: ' + nome + ' (' + pacote.alteracoes.length + ' item(ns), exemplos fora).', false);
+}
+async function exportarCentral(){
+  if(!estado.chave || !estado.registro){
+    mostrarToast('Sem chave/registro neste aparelho: não dá para cifrar a central.', false); return;
+  }
+  if(estado.registro.revogada){
+    mostrarToast('Registro revogado: central nova não sai com esta chave.', false); return;
+  }
+  if(!chaveBateRegistro(estado.chave, estado.registro)){
+    mostrarToast('A chave guardada (' + estado.chave.nome + ' v' + estado.chave.versaoChave +
+      ') não bate com o registro público (' + estado.registro.nome + ' v' +
+      estado.registro.versaoChave + '): central nova não sai com ela.', false); return;
+  }
+  if(estado.central && !chaveConferidaBate(estado)){
+    mostrarToast('Esta chave ainda não abriu a central conhecida: exportar fica bloqueado ' +
+      'para não gerar uma central que a chave certa não abre. Importe o arquivo-chave certo.', false);
+    return;
+  }
+  if(!estado.central && !chaveConferidaBate(estado)){
+    const okPrimeira = await confirmar('Exportar a primeira central?',
+      'Não há central publicada para conferir esta chave (' + estado.chave.nome +
+      ' v' + estado.chave.versaoChave + '). A central exportada só abrirá com ' +
+      'esse arquivo-chave. Confira nome e versão e só continue se é a chave oficial da equipe.');
+    if(!okPrimeira) return;
+  }
+  const fundida = fundirParaCentral(estado.central, estado.local, new Date().toISOString());
+  if(precisaAvisarExportacaoRepetida(estado.ultimaCentralExportada,
+       fundida.versaoCentral, estado.central && estado.central.versaoCentral)){
+    const ok = await confirmar('Exportar a v' + fundida.versaoCentral + ' outra vez?',
+      'Você já exportou uma central v' + fundida.versaoCentral + ' em ' +
+      fmtData(estado.ultimaCentralExportada.em) + ' e ela ainda não voltou publicada. ' +
+      'Exportar de novo gera outra v' + fundida.versaoCentral + ' diferente: um aparelho ' +
+      'que já pegou a primeira ignora a segunda. Só continue se a primeira não foi publicada.');
+    if(!ok) return;
+  }
+  let enc;
+  try{ enc = await cifrarCentral(fundida, estado.chave, estado.registro); }
+  catch(e){ mostrarToast('Falha ao cifrar: ' + e.message, false); return; }
+  // autoverificação: decifra o que acabou de cifrar, como o outro aparelho faria
+  try{
+    const volta = await decifrarCentral(enc, estado.chave, estado.registro);
+    if(volta.itens.length !== fundida.itens.length) throw new Error('contagem não bateu');
+  }catch(e){ mostrarToast('Autoverificação falhou, nada exportado: ' + e.message, false); return; }
+  const como = await entregarArquivo('procedimentos.enc', JSON.stringify(enc, null, 2) + '\n', 'application/json');
+  if(como !== 'cancelado'){
+    estado.ultimaCentralExportada = {
+      versaoCentral: fundida.versaoCentral, em: new Date().toISOString()};
+    await gravarEstado();
+    mostrarToast('Central v' + fundida.versaoCentral + ' cifrada e ' + como + 'a (' + fundida.itens.length +
+      ' procedimento(s), exemplos fora). As alterações locais continuam aqui até a central nova voltar publicada.', false);
+  }
+}
+
+// ---------- importar ----------
+async function obterRegistroParaChave(){
+  try{
+    const registro = validarRegistro(await buscarJson('chave-equipe.json'));
+    if(registro) return registro;
+  }catch(e){ /* offline: vale a cópia guardada */ }
+  return estado.registro;
+}
+async function obterEncConhecido(){
+  try{ return await buscarJson('procedimentos.enc'); }
+  catch(e){ return null; } // 404 = primeira central ainda não publicada
+}
+// A chave guardada só é trocada depois que a nova prova abrir a central
+// conhecida. Chave errada (ou de outro app) é recusada e a anterior
+// continua valendo — nada de substituir em silêncio.
+async function importarChave(obj){
+  const chave = validarArquivoChave(obj);
+  if(!chave) throw new Error('esse arquivo não é um arquivo-chave da equipe de procedimentos válido. A chave anterior foi mantida.');
+  const registro = await obterRegistroParaChave();
+  if(!registro)
+    throw new Error('sem o registro público da chave não dá para validar o arquivo-chave. A chave anterior foi mantida.');
+  if(registro.revogada)
+    throw new Error('o registro público diz que esta chave foi revogada. A chave anterior foi mantida.');
+  if(!chaveBateRegistro(chave, registro))
+    throw new Error('esse arquivo-chave é de outra chave (' + chave.nome + ' v' + chave.versaoChave +
+      '; o registro público é ' + registro.nome + ' v' + registro.versaoChave +
+      '). A chave anterior foi mantida.');
+  const enc = await obterEncConhecido();
+  if(enc){
+    let base;
+    try{ base = await decifrarCentral(enc, chave, registro); }
+    catch(e){
+      throw new Error('essa chave não abriu a central conhecida (' + e.message +
+        '). A chave anterior foi mantida.');
+    }
+    estado.chave = chave;
+    estado.registro = registro;
+    estado.chaveConferida = clone(chave);
+    if(!estado.central || base.versaoCentral >= estado.central.versaoCentral)
+      estado.central = base;
+    absorverLocais(estado.central, estado.local);
+    limparAvisos();
+    await gravarEstado(); renderTudo();
+    mostrarToast('Chave conferida contra a central e guardada (central v' +
+      estado.central.versaoCentral + ' aberta).', false);
+    return;
+  }
+  // Sem central cifrada conhecida para testar (ex.: primeira central
+  // ainda não publicada): valida contra o registro e avisa com clareza.
+  estado.chave = chave;
+  estado.registro = registro;
+  estado.chaveConferida = null;
+  await gravarEstado(); renderTudo();
+  mostrarToast('Chave guardada SEM conferência: não há central cifrada publicada ' +
+    'para testar se ela abre. ' + (estado.central
+      ? 'Exportar central fica bloqueado até ela abrir uma central conhecida.'
+      : 'Confira nome e versão antes de exportar a primeira central com ela.'), false);
+}
+async function importarBaseAntiga(texto){
+  const base = parseBaseAntiga(texto); // valida item a item, recusa IDs duplicados
+  const snapshot = clone(estado.local);
+  const ok = await confirmar('Importar base antiga?',
+    montarPreviaBaseAntiga(base, estado.local, estado.central));
+  if(!ok) return;
+  estado.restauracaoImportacao = criarPontoRestauracao(
+    estado.local, 'importação da base antiga', new Date().toISOString());
+  const exemplosOcultos = estado.local.exemplosOcultos;
+  estado.local = localVazia();
+  estado.local.categorias = base.categorias.slice();
+  estado.local.baseadoEmVersao = estado.central ? estado.central.versaoCentral : 0;
+  estado.local.exemplosOcultos = exemplosOcultos;
+  for(const it of base.itens) salvarLocal(it);
+  if(estado.central) absorverLocais(estado.central, estado.local);
+  await aplicarMudancaLocal('Base antiga importada como camada local (' + base.itens.length +
+    ' procedimento(s)). Ponto de restauração guardado em “Base e chave”.', snapshot);
+}
+async function importarAlteracoes(obj){
+  if(!obj || obj.formato !== 'procedimentos-alteracoes' || !Array.isArray(obj.alteracoes))
+    throw new Error('arquivo de alterações em formato inesperado');
+  const relatorio = novoRelatorio();
+  const itens = obj.alteracoes.map((it, i) => normalizarItem(it, i, relatorio));
+  const ids = new Set(), dup = [];
+  for(const it of itens){ if(ids.has(it.id)) dup.push(it.id); ids.add(it.id); }
+  if(dup.length) throw new Error('IDs duplicados na exportação: ' + [...new Set(dup)].join(', '));
+  const snapshot = clone(estado.local);
+  const ok = await confirmar('Importar alterações?',
+    montarPreviaAlteracoes(obj, itens, estado.local, estado.central, relatorio));
+  if(!ok) return;
+  estado.restauracaoImportacao = criarPontoRestauracao(
+    estado.local, 'importação de alterações', new Date().toISOString());
+  for(const it of itens) if(!it.exemplo) salvarLocal(it);
+  for(const id of (obj.removidos || [])){
+    delete estado.local.alteracoes[id];
+    if(!estado.local.removidos.includes(id)) estado.local.removidos.push(id);
+  }
+  if(Array.isArray(obj.categorias) && obj.categorias.length)
+    estado.local.categorias = listaTexto(obj.categorias);
+  if(estado.central) absorverLocais(estado.central, estado.local);
+  await aplicarMudancaLocal('Alterações importadas (' + itens.filter(i => !i.exemplo).length +
+    ' item(ns)). Ponto de restauração guardado em “Base e chave”.', snapshot);
+}
+async function lerArquivoJsonOuBase(arquivo){
+  const texto = await arquivo.text();
+  let obj = null;
+  try{ obj = JSON.parse(texto.trim().replace(/^window\.BASE\s*=\s*/, '').replace(/;\s*$/, '')); }catch(e){}
+  return {texto, obj};
+}
+
+// ---------- eventos ----------
+function ligarEventos(){
+  $('novo').onclick = () => abrirForm(null);
+  $('abrirBase').onclick = () => { renderBase(); $('dlgBase').showModal(); };
+  $('abrirAjuda').onclick = () => $('dlgAjuda').showModal();
+  $('fecharAjuda').onclick = () => $('dlgAjuda').close();
+  $('fecharBase').onclick = () => $('dlgBase').close();
+  $('busca').addEventListener('input', e => { q = e.target.value; renderLista(); });
+  $('vAtivo').onclick = () => { view = 'ativo'; renderLista(); };
+  $('vLixo').onclick = () => { view = 'obsoleto'; renderLista(); };
+  $('tabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-cat]'); if(!b) return;
+    cat = b.dataset.cat; renderLista();
+  });
+  $('tabs').addEventListener('keydown', e => {
+    if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const botoes = [...$('tabs').querySelectorAll('button')];
+    const i = botoes.indexOf(document.activeElement);
+    if(i === -1) return;
+    const prox = botoes[(i + (e.key === 'ArrowRight' ? 1 : botoes.length - 1)) % botoes.length];
+    prox.focus(); prox.click();
+  });
+  // Abrir/fechar NÃO redesenha a lista: redesenhar no toggle fazia o
+  // segundo item abrir e fechar sozinho (o <details> recriado já aberto
+  // dispara toggle outra vez). Só anota o estado e ajusta o trecho.
+  $('lista').addEventListener('toggle', e => {
+    const d = e.target;
+    const id = d.dataset && d.dataset.id; if(!id) return;
+    if(d.open) abertos.add(id); else abertos.delete(id);
+    const trechoEl = d.querySelector('.trecho');
+    if(trechoEl) trechoEl.hidden = d.open;
+  }, true);
+  $('lista').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-a]'); if(!b) return;
+    const id = b.dataset.id, acao = b.dataset.a;
+    const item = itensAtuais().find(x => x.id === id);
+    if(!item) return;
+    if(acao === 'edit') return abrirForm(id);
+    if(acao === 'copiar'){
+      const texto = item.assunto + '\n\n' + item.texto;
+      try{ await navigator.clipboard.writeText(texto); mostrarToast('Procedimento copiado.', false); }
+      catch(err){
+        const ta = document.createElement('textarea');
+        ta.value = texto; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+        mostrarToast('Procedimento copiado.', false);
+      }
+      return;
+    }
+    const snapshot = clone(estado.local);
+    const agora = new Date().toISOString();
+    if(acao === 'fixar'){
+      salvarLocal({...item, fixado: !item.fixado, alterado: agora});
+      await aplicarMudancaLocal(item.fixado ? 'Desfixado.' : 'Fixado no topo.', snapshot);
+    } else if(acao === 'lixo'){
+      salvarLocal({...item, status:'obsoleto', alterado: agora});
+      await aplicarMudancaLocal('Movido para a lixeira.', snapshot);
+    } else if(acao === 'rest'){
+      salvarLocal({...item, status:'ativo', alterado: agora});
+      await aplicarMudancaLocal('Restaurado da lixeira.', snapshot);
+    } else if(acao === 'del'){
+      const ok = await confirmar('Excluir de vez?',
+        '“' + item.assunto + '” sai deste aparelho e, na próxima central, da base. Dá para desfazer logo depois.');
+      if(!ok) return;
+      delete estado.local.alteracoes[id];
+      if(estado.central && estado.central.itens.some(i => i.id === id) &&
+         !estado.local.removidos.includes(id)) estado.local.removidos.push(id);
+      abertos.delete(id);
+      await aplicarMudancaLocal('Excluído.', snapshot);
+    } else if(acao === 'usarCentral'){
+      delete estado.local.alteracoes[id];
+      await aplicarMudancaLocal('Valendo a versão da central.', snapshot);
+    } else if(acao === 'manterLocal'){
+      const cen = estado.central.itens.find(i => i.id === id);
+      const alt = estado.local.alteracoes[id];
+      if(alt && cen) alt._baseAlterado = cen.alterado;
+      await aplicarMudancaLocal('Mantida a sua versão; conflito marcado como revisado.', snapshot);
+    }
+  });
+  $('toastDesfazer').onclick = async () => {
+    if(!desfazerSnapshot) return;
+    estado.local = desfazerSnapshot;
+    desfazerSnapshot = null;
+    esconderToast();
+    await gravarEstado(); renderTudo();
+    mostrarToast('Desfeito.', false);
+  };
+  // formulário
+  $('fCat').addEventListener('change', () => { $('novaCatBox').hidden = $('fCat').value !== '__nova'; guardarRascunho(); });
+  for(const id of ['fAssunto','fNovaCat','fTags','fPalavras','fTexto','fFixado'])
+    $(id).addEventListener('input', guardarRascunho);
+  $('descartarRascunho').onclick = async () => {
+    cancelarGravacaoRascunho();
+    delete estado.rascunhos[chaveRascunho(editId)];
+    await gravarEstado();
+    $('rascunhoAviso').hidden = true;
+    abrirForm(editId);
+  };
+  $('fCancelar').onclick = async () => {
+    await aplicarRascunhoPendente();
+    $('dlg').close();
+    if(estado.rascunhos[chaveRascunho(editId)])
+      mostrarToast('Rascunho guardado neste aparelho; ele volta ao abrir este formulário.', false);
+  };
+  $('fSalvar').onclick = async () => {
+    const dados = lerFormulario();
+    const assunto = dados.assunto.trim();
+    if(!assunto){ $('fAssunto').focus(); return; }
+    let categoria = dados.categoria;
+    if(categoria === '__nova'){
+      categoria = dados.novaCategoria.trim();
+      if(!categoria){ $('fNovaCat').focus(); return; }
+      const cats = categoriasEfetivas(estado.central, estado.local, itensAtuais());
+      if(!cats.some(c => norm(c) === norm(categoria))){
+        estado.local.categorias = [...cats, categoria];
+      } else categoria = cats.find(c => norm(c) === norm(categoria));
+    }
+    const agora = new Date().toISOString();
+    const existente = editId && itensAtuais().find(x => x.id === editId);
+    const item = {
+      id: existente ? existente.id : uid(),
+      assunto, texto: dados.texto.trim(), categoria,
+      tags: listaTexto(dados.tags), palavras: listaTexto(dados.palavras),
+      fixado: dados.fixado, exemplo: dados.exemplo,
+      status: existente ? existente.status : 'ativo',
+      criado: existente ? existente.criado : agora, alterado: agora
+    };
+    salvarLocal(item);
+    cancelarGravacaoRascunho();
+    delete estado.rascunhos[chaveRascunho(editId)];
+    abertos.add(item.id);
+    $('dlg').close();
+    await aplicarMudancaLocal('Procedimento salvo neste aparelho.', null);
+  };
+  // base e chave
+  $('arquivoChave').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if(!f) return;
+    try{
+      const {obj} = await lerArquivoJsonOuBase(f);
+      await importarChave(obj);
+    }catch(err){ mostrarToast('Chave não importada: ' + err.message, false); }
+    renderTudo();
+  });
+  $('removerChave').onclick = async () => {
+    const ok = await confirmar('Remover a chave deste aparelho?',
+      'A base já decifrada e guardada continua aqui; central nova não abre até importar a chave de novo.');
+    if(!ok) return;
+    estado.chave = null;
+    await gravarEstado(); renderTudo();
+    mostrarToast('Chave removida deste aparelho.', false);
+  };
+  $('exportarAlteracoes').onclick = exportarAlteracoes;
+  $('exportarCentral').onclick = exportarCentral;
+  $('arquivoBase').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if(!f) return;
+    try{
+      const {texto, obj} = await lerArquivoJsonOuBase(f);
+      recusarTextoQuebrado(texto);
+      if(obj && obj.formato === 'procedimentos-alteracoes') await importarAlteracoes(obj);
+      else await importarBaseAntiga(texto);
+    }catch(err){ mostrarToast('Importação recusada: ' + err.message, false); }
+    renderTudo();
+  });
+  $('novaCategoria').addEventListener('input', () => {
+    $('criarCategoria').disabled = !$('novaCategoria').value.trim();
+  });
+  $('novaCategoria').addEventListener('keydown', e => {
+    if(e.key === 'Enter'){ e.preventDefault(); $('criarCategoria').click(); }
+  });
+  $('criarCategoria').onclick = async () => {
+    const nome = $('novaCategoria').value.trim();
+    if(!nome) return;
+    const cats = categoriasEfetivas(estado.central, estado.local, itensAtuais());
+    if(cats.some(c => norm(c) === norm(nome))){ mostrarToast('Essa categoria já existe.', false); return; }
+    estado.local.categorias = [...cats, nome];
+    $('novaCategoria').value = '';
+    $('criarCategoria').disabled = true;
+    await aplicarMudancaLocal('Categoria criada.', null);
+  };
+  $('listaCats').addEventListener('change', e => {
+    if(!e.target.classList.contains('catEscolhida')) return;
+    catGerenciar = e.target.value;
+    renderCats();
+  });
+  $('listaCats').addEventListener('keydown', e => {
+    if(e.key === 'Enter' && e.target.classList.contains('catNome')){
+      e.preventDefault();
+      $('listaCats').querySelector('button[data-cat-a="renomear"]').click();
+    }
+  });
+  $('listaCats').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-cat-a]'); if(!b) return;
+    const antiga = catGerenciar;
+    const cats = categoriasEfetivas(estado.central, estado.local, itensAtuais());
+    if(!cats.includes(antiga)) return;
+    if(b.dataset.catA === 'renomearAbrir'){
+      const box = $('renomearBox');
+      box.hidden = false;
+      const campo = box.querySelector('.catNome');
+      campo.focus(); campo.select();
+      return;
+    }
+    if(b.dataset.catA === 'renomearCancelar'){
+      $('renomearBox').hidden = true;
+      return;
+    }
+    const snapshot = clone(estado.local);
+    if(b.dataset.catA === 'renomear'){
+      const nova = $('listaCats').querySelector('.catNome').value.trim();
+      if(!nova || nova === antiga){ $('renomearBox').hidden = true; return; }
+      if(cats.some(c => c !== antiga && norm(c) === norm(nova))){
+        mostrarToast('Já existe categoria com esse nome; use fundir.', false); return;
+      }
+      estado.local.categorias = cats.map(c => c === antiga ? nova : c);
+      for(const it of itensAtuais()) if(it.categoria === antiga)
+        salvarLocal({...it, categoria: nova, alterado: new Date().toISOString()});
+      if(cat === antiga) cat = nova;
+      catGerenciar = nova;
+      await aplicarMudancaLocal('Categoria renomeada; itens acompanharam.', snapshot);
+    } else if(b.dataset.catA === 'fundir'){
+      const destino = $('listaCats').querySelector('.catDestino').value;
+      const ok = await confirmar('Fundir categoria?',
+        'Os itens de “' + antiga + '” vão para “' + destino + '” e “' + antiga + '” deixa de existir. Nenhum item se perde.');
+      if(!ok) return;
+      estado.local.categorias = cats.filter(c => c !== antiga);
+      for(const it of itensAtuais()) if(it.categoria === antiga)
+        salvarLocal({...it, categoria: destino, alterado: new Date().toISOString()});
+      if(cat === antiga) cat = destino;
+      catGerenciar = destino;
+      await aplicarMudancaLocal('Categorias fundidas; nenhum item perdido.', snapshot);
+    }
+  });
+  $('restaurarImportacao').onclick = async () => {
+    const ponto = estado.restauracaoImportacao;
+    if(!ponto) return;
+    const ok = await confirmar('Restaurar como estava antes da importação?',
+      'A camada local atual (' + descreverLocaisAtuais(estado.local) +
+      ') será trocada pela guardada em ' + fmtData(ponto.em) +
+      ' (antes da ' + ponto.origem + '): ' + descreverLocaisAtuais(ponto.local) +
+      '.\nA camada atual vira o novo ponto de restauração, então dá para voltar atrás também.');
+    if(!ok) return;
+    const atual = clone(estado.local);
+    estado.local = clone(ponto.local);
+    estado.restauracaoImportacao = criarPontoRestauracao(
+      atual, 'restauração do ponto anterior', new Date().toISOString());
+    await gravarEstado(); renderTudo();
+    mostrarToast('Restaurado como estava antes da importação.', false);
+  };
+  $('descartarRestauracao').onclick = async () => {
+    estado.restauracaoImportacao = null;
+    await gravarEstado(); renderTudo();
+    mostrarToast('Ponto de restauração descartado.', false);
+  };
+  $('confirmSim').onclick = () => fecharConfirm(true);
+  $('confirmNao').onclick = () => fecharConfirm(false);
+  document.addEventListener('keydown', e => {
+    const digitando = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) ||
+      document.querySelector('dialog[open]');
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){
+      e.preventDefault(); $('busca').focus(); $('busca').select(); return;
+    }
+    if(digitando) return;
+    if(e.key === '/'){ e.preventDefault(); $('busca').focus(); }
+    else if(e.key.toLowerCase() === 'n'){ abrirForm(null); }
+    else if(e.key === 'Escape' && q){ q = ''; $('busca').value = ''; renderLista(); }
+  });
+}
+
+// ---------- início ----------
+async function iniciar(){
+  const guardado = await carregarEstado();
+  if(guardado && typeof guardado === 'object'){
+    estado = {...estado, ...guardado, local: {...localVazia(), ...(guardado.local || {})}};
+    // migração tolerante de estado de versão anterior do app
+    estado.rascunhos = migrarRascunhos(guardado);
+    delete estado.rascunho;
+    if(!estado.restauracaoImportacao || !estado.restauracaoImportacao.local)
+      estado.restauracaoImportacao = null;
+    else estado.restauracaoImportacao.local =
+      {...localVazia(), ...estado.restauracaoImportacao.local};
+    if(estado.chave) estado.chave = validarArquivoChave(
+      {formato:'arquivo-chave-equipe-procedimentos', ...estado.chave});
+    if(estado.chaveConferida) estado.chaveConferida = validarArquivoChave(
+      {formato:'arquivo-chave-equipe-procedimentos', ...estado.chaveConferida});
+    if(estado.registro) estado.registro = validarRegistro(
+      {formato:'chave-equipe-procedimentos', ...estado.registro});
+    if(estado.central){
+      try{ estado.central = normalizarBase(estado.central); }
+      catch(e){ estado.central = null; avisar('A central guardada estava ilegível e foi descartada: ' + e.message); }
+    }
+  }
+  if(armazenamento === 'memória')
+    avisar('Este navegador não deixou guardar dados no aparelho (' + erroArmazenamento + '): o que você editar vale só nesta sessão. Exporte as alterações para não perder.');
+  ligarEventos();
+  renderTudo();
+  await atualizarCentral();
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+  }
+}
+if(typeof document !== 'undefined' && document.getElementById('lista')){
+  iniciar();
+}
+</script>
+</body>
+</html>
